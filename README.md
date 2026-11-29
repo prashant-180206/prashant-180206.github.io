@@ -16,6 +16,23 @@ pnpm build   # production build
 pnpm lint    # eslint
 ```
 
+## Deploy to GitHub Pages
+
+The `Deploy Next.js Portfolio to GitHub Pages` workflow builds a static export
+and publishes it when changes are pushed to `main`. You can also run it manually
+from the **Actions** tab with **Run workflow**.
+
+1. In the repository, open **Settings → Pages** and set the build and deployment
+   source to **GitHub Actions**.
+2. Push a commit to `main` or start the workflow manually.
+3. Open the published URL shown in the workflow's `github-pages` deployment.
+
+The workflow installs the pinned pnpm version from `package.json`, runs lint,
+builds the site with the repository's Pages base path, and uploads Next.js's
+`out/` static export. It handles both project sites (for example,
+`username.github.io/portfolio/`) and user or organization sites without needing
+to hard-code a repository name.
+
 ## Editing content
 
 All copy, projects, stack groups, journey entries, and GitHub metadata live in [`src/data/site.ts`](src/data/site.ts). That file is the single source of truth for the page — update it first when personalising the site.
@@ -62,4 +79,5 @@ Project entries include the case-study copy used by the detail pages:
 
 The GitHub section reflects public profile data for `prashant-180206` — fifteen project repositories (plus the profile README). It is intentionally a snapshot rather than a live API integration; replace `site.github` and `githubRepos` in `src/data/site.ts` if the username or repository list changes. The same handle is linked for LeetCode via `site.leetcode`.
 
-This is a prototype, not a published deployment. Add your own domain and social preview image before shipping.
+The site is configured for static hosting on GitHub Pages. Add a custom domain
+and social preview image if you want to use them.

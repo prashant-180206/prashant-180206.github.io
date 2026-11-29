@@ -1,16 +1,12 @@
 import { ArrowUpIcon, Code2Icon } from "lucide-react"
+import Link from "next/link"
 
 import { GithubMark } from "@/components/icons"
 import { LocalClock } from "@/components/local-clock"
 import { nav, site } from "@/data/site"
 
-async function copyrightYear() {
-  "use cache"
-  return new Date().getFullYear()
-}
-
-export async function SiteFooter() {
-  const year = await copyrightYear()
+export function SiteFooter() {
+  const year = new Date().getFullYear()
 
   return (
     <footer className="border-t border-border bg-card/40">
@@ -41,13 +37,13 @@ export async function SiteFooter() {
             className="grid grid-cols-2 gap-x-12 gap-y-2 text-sm sm:grid-cols-3"
           >
             {nav.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href === "#work" ? "/work" : `/${item.href}`}
                 className="link-underline w-fit py-1 text-muted-foreground transition-colors hover:text-foreground"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
             <a
               href={site.github.url}

@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
   ArrowUpRightIcon,
@@ -97,7 +98,7 @@ export function SiteHeader() {
         )}
       >
         <div className="shell flex h-16 items-center justify-between gap-4">
-          <a
+          <Link
             href={topHref}
             className="group flex items-center gap-3"
             aria-label={`${site.name} — back to top`}
@@ -110,7 +111,7 @@ export function SiteHeader() {
               {site.name}
             </span>
             <span className="label hidden md:block">/ portfolio</span>
-          </a>
+          </Link>
 
           <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
             {nav.map((item) => {
@@ -118,7 +119,7 @@ export function SiteHeader() {
                 ? active === item.href
                 : onWorkPage && item.href === "#work"
               return (
-                <a
+                <Link
                   key={item.href}
                   href={sectionHref(item.href)}
                   aria-current={isActive ? "page" : undefined}
@@ -128,7 +129,7 @@ export function SiteHeader() {
                   )}
                 >
                   {item.label}
-                </a>
+                </Link>
               )
             })}
           </nav>
@@ -179,7 +180,7 @@ export function SiteHeader() {
                   aria-label="Mobile"
                 >
                   {nav.map((item, index) => (
-                    <a
+                    <Link
                       key={item.href}
                       href={sectionHref(item.href)}
                       onClick={() => setMobileOpen(false)}
@@ -192,7 +193,7 @@ export function SiteHeader() {
                         {item.label}
                       </span>
                       <ArrowUpRightIcon className="ml-auto size-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />
-                    </a>
+                    </Link>
                   ))}
                 </nav>
 

@@ -15,10 +15,6 @@ export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }))
 }
 
-// Every project route is prerendered from generateStaticParams, so the params
-// read is static. Opt out of instant-navigation validation for this segment.
-export const instant = false
-
 export async function generateMetadata(
   props: PageProps<"/work/[slug]">,
 ): Promise<Metadata> {
